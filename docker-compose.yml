@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  database:
+    container_name: mysql_db
+    image: mysql:8.4          # 버전 고정(LTS 권장). latest 쓰면 예기치 못한 변경 위험
+    environment:
+      MYSQL_DATABASE: user_db
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_ROOT_HOST: '%'
+      TZ: Asia/Seoul
+    ports:
+      - "3307:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql         # DB 데이터 영속화
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-p1234"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - my_network
+
+  redis:
+    image: redis:7.2
+    container_name: redis-server
+    ports:
+      - "6379:6379"
+    restart: always
+    command: redis-server --save 60 1 --loglevel warning
+    volumes:
+      - redis-data:/data
+    networks:
+      - my_network
+
+volumes:
+  mysql-data:
+  redis-data:
+
+networks:
+  my_network: {}
+
+
