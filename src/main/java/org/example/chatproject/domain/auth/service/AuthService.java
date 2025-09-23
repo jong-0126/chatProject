@@ -27,14 +27,17 @@ public class AuthService {
 
     public SignUpResponseDto signup(SignUpRequestDto requestDto) {
 
+        if(userRepository.existsByEmail(requestDto.getEmail())){
+           throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "이미 존재하는 이메일 입니다.");
+        }
+
         User user = new User(
                 requestDto.getEmail(),
                 requestDto.getPassword(),
                 requestDto.getUsername(),
                 requestDto.getGender(),
                 requestDto.getAge(),
-                UserRole.forValue(requestDto.getUserRole()),
-                requestDto.getCreatedAt()
+                UserRole.forValue(requestDto.getUserRole())
         );
 
         userRepository.save(user);
@@ -45,8 +48,7 @@ public class AuthService {
                 user.getUsername(),
                 user.getGender(),
                 user.getAge(),
-                user.getUserRole(),
-                user.getCreatedAt()
+                user.getUserRole()
         );
     }
 
