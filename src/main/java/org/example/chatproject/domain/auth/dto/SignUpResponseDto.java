@@ -19,15 +19,12 @@ public class SignUpResponseDto {
     @Enumerated(EnumType.STRING)
     private final UserRole userRole;
 
-    private final LocalDateTime createdAt;
-
-    public SignUpResponseDto(Long id, String email, String username, String gender, int age, UserRole userRole, LocalDateTime createdAt) {
+    public SignUpResponseDto(Long id, String email, String username, String gender, int age, UserRole userRole) {
         this.id = id;
         this.email = email;
         this.username = username;
         this.gender = gender;
         this.age = age;
         this.userRole = userRole;
-        this.createdAt = createdAt;
     }
 }
