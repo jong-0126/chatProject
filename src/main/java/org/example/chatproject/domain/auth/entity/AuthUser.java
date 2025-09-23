@@ -25,8 +25,6 @@ public class AuthUser implements UserDetails {
 
     private UserRole userRole;
 
-    private LocalDateTime createdAt;
-
     public AuthUser(User user) {
         this.id = user.getId();
         this.email = user.getEmail();
@@ -35,7 +33,6 @@ public class AuthUser implements UserDetails {
         this.gender = user.getGender();
         this.age = user.getAge();
         this.userRole = user.getUserRole();
-        this.createdAt = user.getCreatedAt();
     }
 
     @Override
